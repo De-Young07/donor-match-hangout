@@ -1,0 +1,39 @@
+{
+  "name": "donormatch-hangout-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "tsx scripts/prebuild-sync.ts",
+    "dev": "vite",
+    "prebuild": "tsx scripts/prebuild-sync.ts",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "assets": "node scripts/convert-photos.mjs"
+  },
+  "dependencies": {
+    "@svg-maps/nigeria": "^1.0.0",
+    "canvas-confetti": "^1.9.3",
+    "lucide-react": "^0.469.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.6.4",
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "heic-convert": "^2.1.0",
+    "jsqr": "^1.4.0",
+    "postcss": "^8.4.49",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}

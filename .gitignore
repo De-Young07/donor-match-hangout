@@ -1,0 +1,21 @@
+# Confidential & raw media workspace exclusions (NEVER commit)
+drive-download-*/
+*.pdf
+*.PDF
+*.HEIC
+*.heic
+*.MOV
+*.mov
+*.mp4
+*.MP4
+IMG_*.JPG
+IMG_*.jpg
+photos-raw/
+
+# Standard Node / Vite exclusions
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.local
+.vercel/

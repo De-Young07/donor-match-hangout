@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DonorMatch.ng//Hangout & Awards 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hangout-awards-2026@donormatch.ng
+DTSTAMP:20261226T032714Z
+DTSTART:20261228T160000Z
+DTEND:20261228T173000Z
+SUMMARY:DonorMatch.ng: Virtual Community Hangout & Awards Ceremony
+DESCRIPTION:DonorMatch.ng Virtual Community Hangout & Awards Ceremony\n\nRight Donor. Right Place. Right Time. Save Lives.\n\nAccess the Live Google Meet Stage Portal at: https://hangout.donormatch.ng
+LOCATION:Google Meet Stage via https://hangout.donormatch.ng
+URL:https://hangout.donormatch.ng
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:DonorMatch Virtual Community Hangout & Awards Ceremony starts in 15 minutes!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
