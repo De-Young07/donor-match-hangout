@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hangout-awards-2026@donormatch.ng
-DTSTAMP:20261226T032714Z
+DTSTAMP:20261226T075759Z
 DTSTART:20261228T160000Z
 DTEND:20261228T173000Z
 SUMMARY:DonorMatch.ng: Virtual Community Hangout & Awards Ceremony
-DESCRIPTION:DonorMatch.ng Virtual Community Hangout & Awards Ceremony\n\nRight Donor. Right Place. Right Time. Save Lives.\n\nAccess the Live Google Meet Stage Portal at: https://hangout.donormatch.ng
-LOCATION:Google Meet Stage via https://hangout.donormatch.ng
-URL:https://hangout.donormatch.ng
+DESCRIPTION:DonorMatch.ng Virtual Community Hangout & Awards Ceremony\n\nRight Donor. Right Place. Right Time. Save Lives.\n\nJoin Direct on Google Meet: https://meet.google.com/jyj-shwc-ftb
+LOCATION:Google Meet (https://meet.google.com/jyj-shwc-ftb)
+URL:https://meet.google.com/jyj-shwc-ftb
 BEGIN:VALARM
 TRIGGER:-PT15M
 ACTION:DISPLAY

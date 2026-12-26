@@ -7,14 +7,37 @@ import jsQR from 'jsqr';
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'photos');
 
+const REMOVED_PHOTOS = [
+  'svcg-campus-unicorn.webp',
+  'svcg-campus-commercialization.webp',
+];
+
 const PHOTO_MANIFEST = [
+  // 3 Newly Added Moments (5 photos across Blood Access Symposium, Kwara AI Summit 2.0, and Haematology Dept UITH)
+  {
+    srcRel: 'Blood Access Symposium.jpeg',
+    outName: 'blood-access-symposium-report.webp',
+  },
+  {
+    srcRel: 'Kwara AI Summit 2.0.jpeg',
+    outName: 'kwara-ai-summit-booth.webp',
+  },
+  {
+    srcRel: 'Kwara AI Summit 2.0 Exhibition.jpeg',
+    outName: 'kwara-ai-summit-exhibition.webp',
+  },
+  {
+    srcRel: 'Haematology Dept. UITH.jpeg',
+    outName: 'haematology-uith-team.webp',
+  },
+  {
+    srcRel: 'Haematology Dept UITH.jpeg',
+    outName: 'haematology-uith-clinical-demo.webp',
+  },
+  // Curated Existing Moments (with 2 S-VCG/Renewed Hope duplicates removed as requested)
   {
     srcRel: 'drive-download-20261225T150723Z-1-001/IMG_0356.HEIC',
     outName: 'svcg-cohort2-banner.webp',
-  },
-  {
-    srcRel: 'drive-download-20261225T150723Z-1-001/IMG_0111.HEIC',
-    outName: 'svcg-campus-unicorn.webp',
   },
   {
     srcRel: 'drive-download-20261225T150723Z-1-001/IMG_0124.HEIC',
@@ -27,10 +50,6 @@ const PHOTO_MANIFEST = [
   {
     srcRel: 'drive-download-20261225T150723Z-1-001/IMG_0246.HEIC',
     outName: 'svcg-founders-networking.webp',
-  },
-  {
-    srcRel: 'drive-download-20261225T150723Z-1-001/IMG_0132.HEIC',
-    outName: 'svcg-campus-commercialization.webp',
   },
   {
     srcRel: 'drive-download-20261225T172822Z-1-001/Awareness Walk,UITH.jpg',
@@ -58,33 +77,95 @@ const PHOTO_MANIFEST = [
   },
 ];
 
-async function decodeQrFromFlier(flierPath) {
-  try {
-    const meta = await sharp(flierPath).metadata();
-    const w = meta.width || 1254;
-    const h = meta.height || 1254;
-    // Try full image + bottom-right QR region where the QR sits on flier.jpeg
-    const crops = [
-      { left: Math.round(w * 0.6), top: Math.round(h * 0.5), width: Math.round(w * 0.4), height: Math.round(h * 0.4) },
-      { left: 0, top: 0, width: w, height: h },
-    ];
-    for (const crop of crops) {
-      const { data, info } = await sharp(flierPath)
-        .extract(crop)
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const code = jsQR(new Uint8ClampedArray(data), info.width, info.height);
-      if (code && code.data) {
-        console.log('DECODED_FLIER_QR:', code.data);
-        return code.data;
+/**
+ * Replaces ONLY the QR code region on flier.jpeg with qr-code.jpeg, matching the white card's
+ * exact warm off-white surface (#F9F3F3) and slight -2.35 deg angle while leaving 100% of the
+ * rest of the flier untouched.
+ */
+async function buildUpdatedFlierWithNewQr(srcFlierPath, qrPath, outFlierPath) {
+  const CARD_BG = { r: 249, g: 243, b: 243, alpha: 1 };
+
+  // Check rightmost red text pixel in x: 960..1034, y: 745..925 to ensure zero overlap with "Scan the QR Code..."
+  const flRaw = await sharp(srcFlierPath).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = flRaw.info.width;
+  let maxRedTextX = 960;
+  for (let y = 750; y <= 920; y++) {
+    for (let x = 960; x <= 1032; x++) {
+      const idx = (y * W + x) * 4;
+      const r = flRaw.data[idx];
+      const g = flRaw.data[idx + 1];
+      if (r > 110 && r - g > 45) {
+        if (x > maxRedTextX) maxRedTextX = x;
       }
     }
-    console.log('DECODED_FLIER_QR: <none detected>');
-  } catch (err) {
-    console.log('QR_DECODE_WARN:', err.message);
   }
-  return null;
+  console.log('MAX_RED_TEXT_X:', maxRedTextX);
+
+  // 1. Trim white border from qr-code.jpeg, tint white pixels to CARD_BG (#F9F3F3), resize to 148x148, pad 8px, and rotate -2.35 deg
+  const trimmedQr = await sharp(qrPath)
+    .trim({ threshold: 25 })
+    .resize(146, 146, { kernel: sharp.kernel.nearest })
+    .extend({
+      top: 9,
+      bottom: 9,
+      left: 9,
+      right: 9,
+      background: { r: 255, g: 255, b: 255, alpha: 1 },
+    })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  // Tint pure white to match the flier's warm off-white card (#F9F3F3) seamlessly
+  const tintedData = Buffer.from(trimmedQr.data);
+  for (let i = 0; i < tintedData.length; i += 4) {
+    const lum = (tintedData[i] + tintedData[i + 1] + tintedData[i + 2]) / 3;
+    if (lum > 200) {
+      tintedData[i] = CARD_BG.r;
+      tintedData[i + 1] = CARD_BG.g;
+      tintedData[i + 2] = CARD_BG.b;
+    } else if (lum < 70) {
+      // Match deep charcoal ink tone on the flier (#141112)
+      tintedData[i] = 18;
+      tintedData[i + 1] = 14;
+      tintedData[i + 2] = 15;
+    }
+  }
+
+  const rotatedQrPatch = await sharp(tintedData, {
+    raw: {
+      width: trimmedQr.info.width,
+      height: trimmedQr.info.height,
+      channels: 4,
+    },
+  })
+    .rotate(-2.35, { background: CARD_BG })
+    .png()
+    .toBuffer();
+
+  const patchMeta = await sharp(rotatedQrPatch).metadata();
+  const pw = patchMeta.width || 170;
+  const ph = patchMeta.height || 170;
+
+  // Old QR center on 1254x1254 flier is (1111, 837); clamp left >= maxRedTextX + 8
+  const left = Math.max(maxRedTextX + 8, Math.round(1111 - pw / 2));
+  const top = Math.round(837 - ph / 2);
+
+  const compositedBuf = await sharp(srcFlierPath)
+    .composite([{ input: rotatedQrPatch, left, top }])
+    .jpeg({ quality: 94, mozjpeg: true })
+    .toBuffer();
+
+  await fs.writeFile(outFlierPath, compositedBuf);
+
+  // Verify the composited QR scans cleanly on the updated flier!
+  const verifyCrop = await sharp(compositedBuf)
+    .extract({ left: 1000, top: 720, width: 230, height: 230 })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const decoded = jsQR(new Uint8ClampedArray(verifyCrop.data), verifyCrop.info.width, verifyCrop.info.height);
+  console.log('VERIFIED_UPDATED_FLIER_QR:', decoded ? decoded.data : '<failed to decode>');
 }
 
 async function loadInputBuffer(absPath) {
@@ -101,7 +182,6 @@ async function loadInputBuffer(absPath) {
 }
 
 async function buildOgImage(flierPath, outOgPath) {
-  // Create a crisp 1200x630 <240KB OpenGraph banner featuring blurred ruby backdrop + sharp centered flier details
   const bg = await sharp(flierPath)
     .resize(1200, 630, { fit: 'cover', position: 'north' })
     .blur(22)
@@ -132,11 +212,18 @@ async function buildOgImage(flierPath, outOgPath) {
 
 async function main() {
   await fs.mkdir(OUT_DIR, { recursive: true });
-  const flierPath = path.join(ROOT, 'flier.jpeg');
-  await fs.copyFile(flierPath, path.join(ROOT, 'public', 'flier.jpeg'));
 
-  await decodeQrFromFlier(flierPath);
-  await buildOgImage(flierPath, path.join(ROOT, 'public', 'og-hangout.jpg'));
+  // Clean up removed S-VCG photos
+  for (const oldName of REMOVED_PHOTOS) {
+    await fs.rm(path.join(OUT_DIR, oldName), { force: true });
+  }
+
+  const srcFlierPath = path.join(ROOT, 'flier.jpeg');
+  const qrPath = path.join(ROOT, 'qr-code.jpeg');
+  const publicFlierPath = path.join(ROOT, 'public', 'flier.jpeg');
+
+  await buildUpdatedFlierWithNewQr(srcFlierPath, qrPath, publicFlierPath);
+  await buildOgImage(publicFlierPath, path.join(ROOT, 'public', 'og-hangout.jpg'));
 
   for (const item of PHOTO_MANIFEST) {
     const absIn = path.join(ROOT, item.srcRel);
@@ -149,7 +236,7 @@ async function main() {
         continue;
       }
     } catch {
-      // File doesn't exist yet; proceed to convert
+      // Convert new photo
     }
 
     const inputBuf = await loadInputBuffer(absIn);

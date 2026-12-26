@@ -41,16 +41,7 @@ export interface HangoutConfig {
   eventStartUtc: string;
   eventEndUtc: string;
   liveWindowEndUtc: string;
-  /**
-   * Paste the live Google Meet link here anytime (e.g. 'https://meet.google.com/xxx-xxxx-xxx')
-   * and run `npm run build`. When empty (''), the site presents a seamless, official
-   * Gala Stage Broadcast Pass modal locking attendees into Calendar Reminders & VIP Passes.
-   */
   googleMeetUrl: string;
-  /**
-   * Optional Google Apps Script / Formspree endpoint. When empty (''), the contact input
-   * stays hidden completely so visitors never see unused fields.
-   */
   rsvpWebhookUrl: string;
   canonicalPageUrl: string;
   mainWebsiteUrl: string;
@@ -102,9 +93,9 @@ export const HANGOUT_CONFIG: HangoutConfig = {
   eventStartUtc: '2026-12-28T16:00:00Z',      // Monday Dec 28, 2026 • 5:00 PM WAT (Ceremony Starts)
   eventEndUtc: '2026-12-28T17:30:00Z',        // Monday Dec 28, 2026 • 6:30 PM WAT (Calendar End)
   liveWindowEndUtc: '2026-12-28T18:30:00Z',   // Monday Dec 28, 2026 • 7:30 PM WAT (Overrun Buffer -> Archive)
-  googleMeetUrl: '',
+  googleMeetUrl: 'https://meet.google.com/jyj-shwc-ftb',
   rsvpWebhookUrl: '',
-  canonicalPageUrl: 'https://hangout.donormatch.ng',
+  canonicalPageUrl: 'https://donor-match-hangout.vercel.app',
   mainWebsiteUrl: 'https://www.donormatch.ng',
   requestBloodUrl: 'https://www.donormatch.ng/request-blood',
   contactEmail: 'team.donormatch@gmail.com',
@@ -134,7 +125,7 @@ export const HANGOUT_CONFIG: HangoutConfig = {
     {
       value: '50+',
       label: 'Hospitals Reached',
-      detail: 'Teaching hospitals, clinics & care centers connected',
+      detail: 'UITH Haematology, ABUTH & partner clinical centers',
     },
     {
       value: '66 / 79',
@@ -187,7 +178,7 @@ export const HANGOUT_CONFIG: HangoutConfig = {
     { name: 'Nigerian Red Cross Society', role: 'Blood Access Symposium Stakeholder' },
     { name: 'The BloodDrive Network', role: 'Voluntary Donor Ecosystem Partner' },
     { name: 'Smart Donor Network & SPAN Donor', role: 'Blood Coordination Coalition' },
-    { name: '50+ Partner Hospitals & NGOs', role: 'UITH, ABUTH & Regional Clinical Facilities' },
+    { name: 'UITH Haematology & 50+ Hospitals', role: 'Clinical & Emergency Transfusion Partners' },
   ],
   chapters: [
     {
@@ -202,8 +193,8 @@ export const HANGOUT_CONFIG: HangoutConfig = {
     {
       id: 'pulse-rescues',
       badge: 'Chapter 02 • Real Lives Saved',
-      title: '66 Successful Emergency Donations & The Gratitude Loop',
-      body: 'From an urgent O-negative plea at Ahmadu Bello University Teaching Hospital (Zaria) fulfilled within hours, to verified transfusions at University of Ilorin Teaching Hospital, every donor receives an anonymised Gratitude Loop message the moment their blood helps save a patient.',
+      title: '66 Successful Emergency Donations & Clinical Haematology Integration',
+      body: 'From an urgent O-negative plea at Ahmadu Bello University Teaching Hospital (Zaria) fulfilled within hours, to direct engagements with the Haematology Department at University of Ilorin Teaching Hospital (UITH), every donor receives a Gratitude Loop message when their donation helps save a patient.',
       statValue: '66 Lives',
       statLabel: 'Verified donations completed across 79 logged emergency requests',
       highlightStates: ['kwara', 'kaduna', 'oyo', 'ogun', 'osun', 'niger'],
@@ -211,8 +202,8 @@ export const HANGOUT_CONFIG: HangoutConfig = {
     {
       id: 'pulse-movement',
       badge: 'Chapter 03 • Boots on the Ground',
-      title: '10+ Blood Drives, Campus Walks & 2,500+ Registered Lifesavers',
-      body: 'Technology alone does not donate blood; people do. Across UITH Ilorin, University of Ibadan, and 10+ NGO partnerships, our ambassadors and healthcare heroes led street awareness walks, community blood drives, and hospital onboarding across 10+ states.',
+      title: '10+ Blood Drives, Campus Walks & Kwara AI Summit 2.0 Exhibition',
+      body: 'Across UITH Ilorin, University of Ibadan, and the Kwara AI Summit 2.0 Exhibition booth, our ambassadors and clinical advocates led street awareness walks, live AI blood-matching demonstrations, and hospital onboarding across 10+ states.',
       statValue: '2,500+',
       statLabel: 'Registered voluntary donors & healthcare advocates nationwide',
       highlightStates: ['kwara', 'oyo', 'lagos', 'fct', 'kaduna', 'kano', 'rivers', 'edo', 'enugu', 'bauchi'],
@@ -220,31 +211,76 @@ export const HANGOUT_CONFIG: HangoutConfig = {
     {
       id: 'pulse-national',
       badge: 'Chapter 04 • National Stage',
-      title: 'Blood Access Symposium, Top-20 Pitchathon & S-VCG Cohort 2 Recognition',
-      body: 'In September 2026, DonorMatch convened the Blood Access Symposium and launched the 2026-2030 Five-Pillar Action Framework. By November, DonorMatch earned Top-20 recognition at the Muslimah Tech Pitchathon and represented campus innovation in Cohort 2 of the Federal Ministry of Education Student Venture Capital Grant (S-VCG).',
+      title: 'The State of Blood Access Report, Top-20 Pitchathon & S-VCG Cohort 2',
+      body: 'Following the September 2026 Blood Access Symposium, DonorMatch published "The State of Blood Access in Nigeria" report and the 2026-2030 Action Framework, earned Top-20 honors at the Muslimah Tech Pitchathon, and represented campus innovation in Cohort 2 of the Federal Ministry of Education Student Venture Capital Grant (S-VCG).',
       statValue: '2026-2030',
-      statLabel: 'National Blood Access Action Framework & S-VCG Cohort 2 Milestone',
+      statLabel: 'Published Blood Access Report & S-VCG Cohort 2 Milestone',
       highlightStates: ['fct', 'oyo', 'kwara', 'lagos', 'kaduna', 'rivers', 'kano', 'plateau', 'bauchi', 'sokoto'],
     },
   ],
   photos: [
+    {
+      id: 'blood-access-report-2026',
+      src: '/photos/blood-access-symposium-report.webp',
+      alt: 'Printed 2026 Report: The State of Blood Access in Nigeria — Insights from The Blood Access Symposium 2026 by DonorMatch.ng',
+      title: 'Report 2026: The State of Blood Access in Nigeria',
+      categoryTag: 'Ecosystem & Tech',
+      locationLabel: 'The Blood Access Symposium 2026',
+      caption: 'Publishing landmark national insights on voluntary blood donation, emergency access, and the 2026-2030 future of blood coordination.',
+    },
+    {
+      id: 'kwara-ai-summit-booth',
+      src: '/photos/kwara-ai-summit-booth.webp',
+      alt: 'DonorMatch.ng exhibition booth at Kwara AI Summit 2.0 demonstrating AI blood donor matching to visitors',
+      title: 'Exhibiting at Kwara AI Summit 2.0',
+      categoryTag: 'Ecosystem & Tech',
+      locationLabel: 'Ilorin • Kwara AI Summit 2.0',
+      caption: 'Demonstrating live how DonorMatch uses AI and geofencing to match nearby compatible blood donors and cut emergency delays.',
+    },
+    {
+      id: 'haematology-uith-team',
+      src: '/photos/haematology-uith-team.webp',
+      alt: 'DonorMatch clinical advocates in white coats holding Stand in the Gap, Donate Blood, and The State of Blood Access report beside UITH NEMSAS emergency vehicle',
+      title: 'Haematology & Emergency Response Outreach at UITH',
+      categoryTag: 'Community Drive',
+      locationLabel: 'Haematology Dept, UITH Ilorin',
+      caption: 'Bridging emergency medical services, clinical haematology, and voluntary donors at University of Ilorin Teaching Hospital.',
+    },
     {
       id: 'svcg-cohort2',
       src: '/photos/svcg-cohort2-banner.webp',
       alt: 'DonorMatch representative wearing Official DonorMatch Cohort 2 shirt at Federal Ministry of Education S-VCG National Event',
       title: 'Federal Ministry of Education S-VCG Cohort 2',
       categoryTag: 'National Grant',
-      locationLabel: 'Abuja • National Showcase',
-      caption: 'Representing DonorMatch in Cohort 2 of the Federal Ministry of Education Student Venture Capital Grant (Renewed Hope in Education).',
+      locationLabel: 'Abuja • National S-VCG Event',
+      caption: 'Representing DonorMatch in Cohort 2 of the Federal Ministry of Education Student Venture Capital Grant.',
+    },
+    {
+      id: 'haematology-uith-clinical-demo',
+      src: '/photos/haematology-uith-clinical-demo.webp',
+      alt: 'DonorMatch team presenting the DonorMatch.ng platform on a laptop inside the Haematology Department laboratory at UITH',
+      title: 'Clinical Workflow Demo • UITH Haematology Dept',
+      categoryTag: 'Ecosystem & Tech',
+      locationLabel: 'Haematology Laboratory, UITH',
+      caption: 'Working directly inside the Haematology Department at UITH to align digital blood requests with real hospital lab workflows.',
+    },
+    {
+      id: 'kwara-ai-summit-exhibition',
+      src: '/photos/kwara-ai-summit-exhibition.webp',
+      alt: 'Attendees engaging with DonorMatch.ng interactive booth and blood transfusion display at Kwara AI Summit 2.0',
+      title: 'Interactive Transfusion & AI Matching Demo',
+      categoryTag: 'Ecosystem & Tech',
+      locationLabel: 'Kwara AI Summit 2.0 Pavilion',
+      caption: 'Engaging healthcare leaders, technologists, and prospective donors at the DonorMatch.ng exhibition stand.',
     },
     {
       id: 'uith-walk',
       src: '/photos/awareness-walk-uith.webp',
       alt: 'Healthcare professional in scrubs holding DonorMatch Together We Save Lives placard at UITH',
-      title: 'Clinical Partnership at UITH Ilorin',
+      title: 'Frontline Clinical Solidarity at UITH',
       categoryTag: 'Awareness Walk',
       locationLabel: 'UITH Ilorin, Kwara State',
-      caption: 'Frontline healthcare professionals standing with DonorMatch during our hospital & community awareness campaign at UITH.',
+      caption: 'Healthcare professionals standing with DonorMatch during our hospital and community awareness campaign.',
     },
     {
       id: 'community-drive',
@@ -287,36 +323,9 @@ export const HANGOUT_CONFIG: HangoutConfig = {
       src: '/photos/symposium-endorsement.webp',
       alt: 'Supporter smiling while holding I Am Endorsing DonorMatch placard',
       title: 'Post-Symposium Community Endorsements',
-      categoryTag: 'Ecosystem & Tech',
+      categoryTag: 'Awareness Walk',
       locationLabel: 'September 2026 Advocacy Wave',
       caption: 'Growing nationwide trust following the September 10, 2026 Blood Access Symposium.',
-    },
-    {
-      id: 'svcg-keynote',
-      src: '/photos/svcg-ministerial-keynote.webp',
-      alt: 'Main auditorium during Keynote Address by Honourable Minister of Education Dr. Maruf Tunji Alausa, CON at S-VCG event',
-      title: 'Ministerial Keynote at S-VCG 2026',
-      categoryTag: 'National Grant',
-      locationLabel: 'S-VCG National Auditorium',
-      caption: 'Inside the keynote session with the Honourable Minister of Education celebrating Nigeria’s top student-led ventures.',
-    },
-    {
-      id: 'svcg-unicorn-walkway',
-      src: '/photos/svcg-campus-unicorn.webp',
-      alt: 'Thumbs-up selfie in front of Nigeria Next Unicorn Starts on Campus S-VCG backdrop',
-      title: 'Nigeria’s Next Impact Unicorn Starts on Campus',
-      categoryTag: 'National Grant',
-      locationLabel: 'S-VCG Summit Grounds',
-      caption: 'Bringing life-saving public health infrastructure to the forefront of Nigerian student venture innovation.',
-    },
-    {
-      id: 'svcg-founders',
-      src: '/photos/svcg-founders-networking.webp',
-      alt: 'Two S-VCG student innovators smiling and giving thumbs up beside campus commercialization backdrop',
-      title: 'Building Alongside Fellow Innovators',
-      categoryTag: 'National Grant',
-      locationLabel: 'S-VCG Cohort 2',
-      caption: 'Connecting with fellow STEMM builders and ecosystem leaders driving homegrown solutions across Nigeria.',
     },
     {
       id: 'tech-pitchathon',
@@ -328,13 +337,22 @@ export const HANGOUT_CONFIG: HangoutConfig = {
       caption: 'DonorMatch selected among the Top 20 health-tech and innovation teams at the Muslimah Tech Pitchathon.',
     },
     {
-      id: 'svcg-stage',
-      src: '/photos/svcg-campus-commercialization.webp',
-      alt: 'Celebrating in front of Renewed Hope in Education From Campus to Commercialization banner',
-      title: 'Renewed Hope: Scaling Safe Blood Access',
+      id: 'svcg-keynote',
+      src: '/photos/svcg-ministerial-keynote.webp',
+      alt: 'Main auditorium during Keynote Address by Honourable Minister of Education Dr. Maruf Tunji Alausa, CON at S-VCG event',
+      title: 'Ministerial Keynote at S-VCG 2026',
       categoryTag: 'National Grant',
-      locationLabel: 'National S-VCG Showcase',
-      caption: 'Translating campus research and grassroots blood drives into nationwide emergency healthcare infrastructure.',
+      locationLabel: 'S-VCG National Auditorium',
+      caption: 'Inside the keynote session with the Honourable Minister of Education celebrating top student-led ventures.',
+    },
+    {
+      id: 'svcg-founders',
+      src: '/photos/svcg-founders-networking.webp',
+      alt: 'Two S-VCG student innovators smiling and giving thumbs up beside campus commercialization backdrop',
+      title: 'Building Alongside Fellow Innovators',
+      categoryTag: 'National Grant',
+      locationLabel: 'S-VCG Cohort 2',
+      caption: 'Connecting with fellow STEMM builders and ecosystem leaders driving homegrown solutions across Nigeria.',
     },
   ],
   awards: [
